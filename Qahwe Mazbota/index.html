@@ -1,0 +1,2574 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qahwe Mazbota | قهوة مزبوطة</title>
+
+  <!-- Google Fonts Import -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM & VARIABLES
+       ========================================================================== */
+    :root {
+      --color-ink: #1B120C;
+      --color-coal: #120B07;
+      --color-panel: #241811;
+      --color-parchment: #F3E7D3;
+      --color-parchment-dim: #CBB99A;
+      --color-brass: #B8863E;
+      --color-brass-light: #D9AE6C;
+      --color-burgundy: #8A2C3B;
+      --color-verdigris: #5C7A6B;
+      --color-whatsapp: #25D366;
+      
+      --font-heading-en: 'Fraunces', serif;
+      --font-body-en: 'Work Sans', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+      --font-heading-ar: 'Aref Ruqaa', serif;
+      --font-body-ar: 'Cairo', sans-serif;
+
+      --border-brass-subtle: 1px solid rgba(184, 134, 62, 0.25);
+      --border-brass-strong: 1px solid rgba(184, 134, 62, 0.6);
+      --transition-standard: all 0.25s ease-in-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--color-ink);
+      color: var(--color-parchment);
+      font-family: var(--font-body-en);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    html[dir="rtl"] body {
+      font-family: var(--font-body-ar);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading-en);
+      color: var(--color-parchment);
+      font-weight: 600;
+    }
+
+    html[dir="rtl"] h1, 
+    html[dir="rtl"] h2, 
+    html[dir="rtl"] h3, 
+    html[dir="rtl"] h4, 
+    html[dir="rtl"] h5, 
+    html[dir="rtl"] h6 {
+      font-family: var(--font-heading-ar);
+    }
+
+    .mono-font {
+      font-family: var(--font-mono);
+    }
+
+    .lattice-pattern {
+      background-image: 
+        repeating-linear-gradient(45deg, rgba(184, 134, 62, 0.08) 0px, rgba(184, 134, 62, 0.08) 1px, transparent 1px, transparent 26px),
+        repeating-linear-gradient(-45deg, rgba(184, 134, 62, 0.08) 0px, rgba(184, 134, 62, 0.08) 1px, transparent 1px, transparent 26px);
+    }
+
+    .section-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 2.5rem 0;
+      gap: 1rem;
+      opacity: 0.7;
+    }
+    .section-divider::before,
+    .section-divider::after {
+      content: "";
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--color-brass), transparent);
+      flex: 1;
+      max-width: 200px;
+    }
+    .section-divider span {
+      color: var(--color-brass);
+      font-size: 0.9rem;
+      display: inline-block;
+      animation: spinTwinkle 6s linear infinite;
+    }
+    @keyframes spinTwinkle {
+      0% { transform: rotate(0deg) scale(1); opacity: 0.7; }
+      50% { transform: rotate(180deg) scale(1.25); opacity: 1; }
+      100% { transform: rotate(360deg) scale(1); opacity: 0.7; }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1.75rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: var(--transition-standard);
+      text-decoration: none;
+      border: 1px solid transparent;
+      gap: 0.5rem;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -60%;
+      width: 40%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.55s ease;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .btn:hover::before {
+      left: 130%;
+    }
+    .btn > * {
+      position: relative;
+      z-index: 2;
+    }
+    .btn-brass {
+      background-color: var(--color-brass);
+      color: var(--color-coal);
+      animation: brassPulse 3.2s ease-in-out infinite;
+    }
+    .btn-brass:hover {
+      background-color: var(--color-brass-light);
+      box-shadow: 0 0 22px rgba(217, 174, 108, 0.55);
+      animation-play-state: paused;
+    }
+    @keyframes brassPulse {
+      0%, 100% { box-shadow: 0 0 0 rgba(217, 174, 108, 0); }
+      50% { box-shadow: 0 0 16px rgba(217, 174, 108, 0.25); }
+    }
+    .btn-outline {
+      background-color: transparent;
+      border-color: var(--color-brass);
+      color: var(--color-parchment);
+    }
+    .btn-outline:hover {
+      background-color: rgba(184, 134, 62, 0.15);
+      border-color: var(--color-brass-light);
+      color: var(--color-brass-light);
+    }
+    .btn-burgundy {
+      background-color: var(--color-burgundy);
+      color: var(--color-parchment);
+    }
+    .btn-burgundy:hover {
+      background-color: #a33547;
+    }
+    .btn-verdigris {
+      background-color: var(--color-verdigris);
+      color: var(--color-parchment);
+    }
+    .btn-verdigris:hover {
+      background-color: #6e9180;
+    }
+    .btn-whatsapp {
+      background-color: var(--color-whatsapp);
+      color: #06210f;
+      animation: waPulse 2.4s ease-in-out infinite;
+    }
+    .btn-whatsapp:hover {
+      background-color: #2fe375;
+      box-shadow: 0 0 22px rgba(37, 211, 102, 0.55);
+      animation-play-state: paused;
+    }
+    @keyframes waPulse {
+      0%, 100% { box-shadow: 0 0 0 rgba(37, 211, 102, 0); }
+      50% { box-shadow: 0 0 14px rgba(37, 211, 102, 0.4); }
+    }
+    .btn-sm {
+      padding: 0.4rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    .card-panel {
+      background-color: var(--color-panel);
+      border: var(--border-brass-subtle);
+      border-radius: 8px;
+      padding: 1.5rem;
+      transition: var(--transition-standard);
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.75rem;
+      color: var(--color-brass);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .header-band {
+      background-color: var(--color-coal);
+      border-bottom: var(--border-brass-subtle);
+      padding: 3.5rem 1.5rem;
+      text-align: center;
+      position: relative;
+    }
+    .header-band h1 {
+      font-size: 2.5rem;
+      color: var(--color-parchment);
+    }
+
+    .navbar {
+      background-color: var(--color-coal);
+      border-bottom: var(--border-brass-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 0.75rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: box-shadow 0.35s ease, background-color 0.35s ease;
+    }
+    .navbar.scrolled {
+      box-shadow: 0 8px 22px rgba(0,0,0,0.45);
+      background-color: rgba(18, 11, 7, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .brand-logo {
+      font-family: var(--font-heading-en);
+      font-size: 1.6rem;
+      color: var(--color-parchment);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    html[dir="rtl"] .brand-logo {
+      font-family: var(--font-heading-ar);
+    }
+    .brand-logo span {
+      color: var(--color-brass);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .nav-link {
+      color: var(--color-parchment-dim);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: var(--transition-standard);
+      cursor: pointer;
+      padding: 0.5rem 0.25rem;
+      position: relative;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--color-brass-light);
+    }
+    .nav-link.active::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: var(--color-brass);
+    }
+
+    .lang-toggle-btn {
+      background-color: var(--color-panel);
+      border: var(--border-brass-subtle);
+      color: var(--color-parchment);
+      padding: 0.35rem 0.85rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      transition: var(--transition-standard);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .lang-toggle-btn:hover {
+      border-color: var(--color-brass);
+      color: var(--color-brass-light);
+    }
+    .lang-toggle-btn.spin-once {
+      animation: langSpin360 0.5s ease;
+    }
+    @keyframes langSpin360 {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--color-parchment);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .tab-content {
+      display: none;
+      flex: 1;
+    }
+    .tab-content.active {
+      display: block;
+      animation: tabEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .tab-content.tab-leaving {
+      display: block;
+      animation: tabLeave 0.18s ease both;
+    }
+
+    @keyframes tabEnter {
+      from { opacity: 0; transform: translateY(16px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes tabLeave {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(-10px); }
+    }
+
+    /* ==========================================================================
+       ANIMATIONS: micro-interactions, reveal-on-scroll
+       ========================================================================== */
+    .btn, .pill-btn, .nav-link, .gallery-tile, .menu-card, .event-card,
+    .card-panel, .social-link, .contact-badge, .admin-tab-btn, .lang-toggle-btn,
+    .hamburger {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.25s ease,
+                  background-color 0.25s ease,
+                  border-color 0.25s ease,
+                  color 0.25s ease,
+                  opacity 0.25s ease;
+    }
+    .btn:hover, .pill-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+    .btn:active, .pill-btn:active {
+      transform: translateY(0) scale(0.97);
+      transition-duration: 0.08s;
+    }
+    .btn:focus-visible, .pill-btn:focus-visible, .nav-link:focus-visible,
+    .form-control:focus-visible, .social-link:focus-visible, .contact-badge:focus-visible {
+      outline: 2px solid var(--color-brass-light);
+      outline-offset: 2px;
+    }
+    .nav-link:hover {
+      transform: translateY(-1px);
+    }
+    .gallery-tile:hover, .menu-card:hover, .event-card:hover, .card-panel:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.45);
+    }
+    .admin-tab-btn:hover {
+      color: var(--color-brass-light);
+    }
+    .lang-toggle-btn:active, .hamburger:active {
+      transform: scale(0.92);
+    }
+    a, button {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+    .reveal-on-scroll.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* staggered delay for grid children revealed together */
+    .reveal-stagger.revealed { transition-delay: var(--reveal-delay, 0s); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tab-content.active { animation: none; }
+      .reveal-on-scroll { opacity: 1; transform: none; transition: none; }
+      .btn:hover, .pill-btn:hover, .gallery-tile:hover, .menu-card:hover,
+      .event-card:hover, .card-panel:hover, .nav-link:hover { transform: none; }
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+    }
+
+    /* HERO SECTION */
+    .hero-section {
+      position: relative;
+      min-height: calc(100vh - 70px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 1.5rem;
+      overflow: hidden;
+      background: #120B07;
+    }
+    .hero-bg {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: 
+        radial-gradient(circle at center, rgba(27, 18, 12, 0.4) 0%, rgba(18, 11, 7, 0.95) 100%),
+        linear-gradient(180deg, rgba(18, 11, 7, 0.6) 0%, rgba(18, 11, 7, 0.85) 100%),
+        url("hero.png") center/cover no-repeat;      filter: blur(1px);
+      z-index: 1;
+      animation: kenBurns 22s ease-in-out infinite alternate;
+    }
+    @keyframes kenBurns {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.08); }
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+    }
+    @keyframes heroRise {
+      from { opacity: 0; transform: translateY(26px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-content .eyebrow {
+      animation: heroRise 0.8s ease both;
+      animation-delay: 0.1s;
+    }
+    .hero-title {
+      animation: heroRise 0.9s ease both;
+      animation-delay: 0.25s;
+    }
+    .hero-tagline {
+      animation: heroRise 0.9s ease both;
+      animation-delay: 0.42s;
+    }
+    .hero-actions {
+      animation: heroRise 0.9s ease both;
+      animation-delay: 0.58s;
+    }
+    .hero-title {
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+      color: var(--color-parchment);
+      text-shadow: 0 4px 20px rgba(0,0,0,0.8);
+    }
+    .hero-tagline {
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      color: var(--color-parchment-dim);
+      margin-bottom: 2.5rem;
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+/* ABOUT HERO BACKGROUND */
+    #tab-about .header-band {
+      background: 
+        radial-gradient(circle at center, rgba(27, 18, 12, 0.5) 0%, rgba(18, 11, 7, 0.9) 100%),
+        linear-gradient(180deg, rgba(18, 11, 7, 0.6) 0%, rgba(18, 11, 7, 0.85) 100%),
+        url("about.png") center/cover no-repeat !important;
+    }
+/* GALLERY IMAGES STYLES */
+    .gallery-tile {
+      min-height: 250px;
+      border-radius: 8px;
+      border: var(--border-brass-subtle);
+      background-size: cover !important;
+      background-position: center !important;
+      background-repeat: no-repeat !important;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .gallery-tile:hover {
+      border-color: var(--color-brass);
+      transform: translateY(-3px);
+    }
+
+    .tile-bar { background-image: url("1.jpg"); }
+    .tile-stage { background-image: url("2.jpg"); }
+    .tile-ibriq { background-image: url("3.jpg"); }
+    .tile-art { background-image: url("4.jpg"); }
+    .tile-dessert { background-image: url("5.jpg"); }
+    .tile-booth { background-image: url("6.jpg"); }
+
+    /* ABOUT US TAB */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      margin-bottom: 4rem;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      margin: 2rem 0 4rem;
+    }
+    .gallery-tile {
+      background-color: var(--color-panel);
+      border: var(--border-brass-subtle);
+      border-radius: 6px;
+      aspect-ratio: 4/3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      text-align: center;
+      transition: var(--transition-standard);
+    }
+    .gallery-tile:hover {
+      border-color: var(--color-brass);
+      transform: translateY(-6px) scale(1.03) rotate(-0.6deg);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.5), 0 0 18px rgba(217, 174, 108, 0.2);
+    }
+
+    /* REVIEWS WIDGET */
+    .reviews-summary {
+      background-color: var(--color-coal);
+      border: var(--border-brass-subtle);
+      border-radius: 8px;
+      padding: 2rem;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .stars {
+      color: var(--color-brass-light);
+      font-size: 1.25rem;
+      letter-spacing: 2px;
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+/* MENU HERO BACKGROUND */
+    #tab-menu .header-band {
+      background: 
+        radial-gradient(circle at center, rgba(27, 18, 12, 0.5) 0%, rgba(18, 11, 7, 0.9) 100%),
+        linear-gradient(180deg, rgba(18, 11, 7, 0.6) 0%, rgba(18, 11, 7, 0.85) 100%),
+        url("menu.png") center/cover no-repeat !important;
+    }
+    /* MENU TAB */
+    .menu-pills {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .pill-btn {
+      background: var(--color-panel);
+      border: var(--border-brass-subtle);
+      color: var(--color-parchment-dim);
+      padding: 0.6rem 2rem;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: var(--transition-standard);
+    }
+    .pill-btn.active, .pill-btn:hover {
+      background: var(--color-brass);
+      color: var(--color-coal);
+      border-color: var(--color-brass);
+    }
+
+    .menu-category-title {
+      border-bottom: 1px dashed rgba(184, 134, 62, 0.4);
+      padding-bottom: 0.5rem;
+      margin: 2rem 0 1.5rem;
+      color: var(--color-brass-light);
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+    .menu-card {
+      background: var(--color-panel);
+      border: var(--border-brass-subtle);
+      border-radius: 8px;
+      padding: 1.25rem;
+      cursor: pointer;
+      transition: var(--transition-standard);
+      position: relative;
+    }
+    .menu-card:hover {
+      border-color: var(--color-brass);
+      background: #2a1d15;
+    }
+    .menu-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.5rem;
+    }
+    .menu-card-title {
+      font-size: 1.15rem;
+      color: var(--color-parchment);
+    }
+    .menu-card-price {
+      font-family: var(--font-mono);
+      color: var(--color-brass-light);
+      font-weight: 600;
+      font-size: 1.05rem;
+      transition: transform 0.25s ease, color 0.25s ease;
+      display: inline-block;
+    }
+    .menu-card:hover .menu-card-price {
+      transform: scale(1.12);
+      color: var(--color-brass);
+    }
+    .menu-ingredients {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+      opacity: 0;
+    }
+    .menu-card.open .menu-ingredients {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .menu-ingredients-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+    .menu-ingredients-inner-content {
+      color: var(--color-parchment-dim);
+      font-size: 0.88rem;
+      margin-top: 0.5rem;
+      border-top: 1px solid rgba(184, 134, 62, 0.15);
+      padding-top: 0.5rem;
+    }
+/* RESERVATIONS HERO BACKGROUND */
+    #tab-events .header-band {
+      background: 
+        radial-gradient(circle at center, rgba(27, 18, 12, 0.5) 0%, rgba(18, 11, 7, 0.9) 100%),
+        linear-gradient(180deg, rgba(18, 11, 7, 0.6) 0%, rgba(18, 11, 7, 0.85) 100%),
+        url("concert.png") center/cover no-repeat !important;
+    }
+
+    /* EVENTS & RESERVATIONS TAB */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+    .event-card {
+      background: var(--color-panel);
+      border: var(--border-brass-subtle);
+      border-radius: 8px;
+      padding: 1.5rem;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .event-date-badge {
+      font-family: var(--font-mono);
+      color: var(--color-brass-light);
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+    }
+    .event-card-image {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 0.85rem;
+      border: var(--border-brass-subtle);
+      display: block;
+    }
+    .event-image-placeholder {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 6px;
+      margin-bottom: 0.85rem;
+      border: var(--border-brass-subtle);
+      background: var(--color-coal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      opacity: 0.45;
+    }
+    .admin-thumb {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: var(--border-brass-subtle);
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-size: 0.9rem;
+      color: var(--color-parchment-dim);
+    }
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: var(--color-coal);
+      border: var(--border-brass-subtle);
+      border-radius: 6px;
+      color: var(--color-parchment);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: var(--transition-standard);
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--color-brass);
+      box-shadow: 0 0 8px rgba(184, 134, 62, 0.2);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .form-hint {
+      font-size: 0.78rem;
+      color: var(--color-parchment-dim);
+      margin-top: 0.35rem;
+      display: block;
+    }
+
+    .location-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 3.5rem;
+      align-items: center;
+    }
+    .map-frame {
+      width: 100%;
+      height: 320px;
+      border: var(--border-brass-subtle);
+      border-radius: 8px;
+    }
+
+    /* CONNECT / SOCIAL SECTION */
+    .connect-section {
+      margin-top: 3.5rem;
+      text-align: center;
+    }
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.5rem;
+      border-radius: 30px;
+      border: var(--border-brass-subtle);
+      color: var(--color-parchment);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: var(--transition-standard);
+      background: var(--color-panel);
+    }
+    .social-link:hover {
+      border-color: var(--color-brass);
+      color: var(--color-brass-light);
+      transform: translateY(-2px);
+    }
+
+    /* ==== Modern glassmorphism contact hub ==== */
+    .contact-hub {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.1rem;
+      margin-top: 1.75rem;
+      max-width: 980px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 1.75rem;
+      border-radius: 16px;
+      border: var(--border-brass-subtle);
+      background: linear-gradient(135deg, rgba(184, 134, 62, 0.08), rgba(36, 24, 17, 0.55));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.04);
+    }
+    .contact-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 1rem 1.1rem;
+      border-radius: 12px;
+      border: var(--border-brass-subtle);
+      background: rgba(18, 11, 7, 0.45);
+      text-decoration: none;
+      color: var(--color-parchment);
+      text-align: left;
+    }
+    html[dir="rtl"] .contact-badge {
+      text-align: right;
+    }
+    .contact-badge:hover {
+      border-color: var(--color-brass);
+      background: rgba(184, 134, 62, 0.12);
+      box-shadow: 0 0 20px rgba(217, 174, 108, 0.25), 0 8px 20px rgba(0,0,0,0.35);
+      transform: translateY(-3px) scale(1.015);
+    }
+    .contact-badge:active {
+      transform: translateY(-1px) scale(0.98);
+    }
+    .contact-badge-icon {
+      flex-shrink: 0;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(184, 134, 62, 0.15);
+      color: var(--color-brass-light);
+      transition: var(--transition-standard);
+    }
+    .contact-badge-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+    .contact-badge:hover .contact-badge-icon {
+      background: var(--color-brass);
+      color: var(--color-coal);
+    }
+    .contact-badge-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .contact-badge-text strong {
+      font-size: 0.95rem;
+      color: var(--color-parchment);
+      font-family: var(--font-body-en);
+      font-weight: 600;
+    }
+    html[dir="rtl"] .contact-badge-text strong {
+      font-family: var(--font-body-ar);
+    }
+    .contact-badge-text span {
+      font-size: 0.82rem;
+      color: var(--color-parchment-dim);
+    }
+    @media (max-width: 600px) {
+      .contact-hub { grid-template-columns: 1fr; padding: 1.25rem; }
+    }
+
+    .whatsapp-confirm-box {
+      margin-top: 0.85rem;
+      text-align: center;
+    }
+
+    .wa-log-link {
+      color: var(--color-brass-light);
+      text-decoration: underline;
+    }
+
+    /* ADMIN TAB */
+    .admin-auth-card {
+      max-width: 420px;
+      margin: 4rem auto;
+      text-align: center;
+    }
+    .admin-tabs {
+      display: flex;
+      border-bottom: var(--border-brass-subtle);
+      margin-bottom: 2rem;
+      gap: 1rem;
+      overflow-x: auto;
+    }
+    .admin-tab-btn {
+      padding: 0.75rem 1.25rem;
+      background: none;
+      border: none;
+      color: var(--color-parchment-dim);
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: var(--transition-standard);
+      white-space: nowrap;
+    }
+    .admin-tab-btn.active {
+      color: var(--color-brass-light);
+      border-bottom-color: var(--color-brass);
+    }
+
+    .data-table-container {
+      overflow-x: auto;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    html[dir="rtl"] .data-table {
+      text-align: right;
+    }
+    .data-table th, .data-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid rgba(184, 134, 62, 0.15);
+    }
+    .data-table th {
+      background-color: var(--color-coal);
+      color: var(--color-brass-light);
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+    .data-table tr:hover {
+      background-color: rgba(184, 134, 62, 0.04);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+    }
+    .badge-verdigris {
+      background-color: rgba(92, 122, 107, 0.2);
+      color: #8bb39e;
+      border: 1px solid var(--color-verdigris);
+    }
+    .badge-burgundy {
+      background-color: rgba(138, 44, 59, 0.2);
+      color: #d66072;
+      border: 1px solid var(--color-burgundy);
+    }
+    .badge-pending {
+      background-color: rgba(184, 134, 62, 0.2);
+      color: var(--color-brass-light);
+      border: 1px solid var(--color-brass);
+    }
+
+    .sms-log-box {
+      background: var(--color-coal);
+      border: var(--border-brass-subtle);
+      border-radius: 6px;
+      padding: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      max-height: 180px;
+      overflow-y: auto;
+      color: var(--color-parchment-dim);
+      margin-top: 1rem;
+    }
+    .sms-log-item {
+      margin-bottom: 0.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed rgba(255,255,255,0.1);
+    }
+
+    .admin-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: var(--border-brass-subtle);
+    }
+
+    .site-footer {
+      background-color: var(--color-coal);
+      border-top: var(--border-brass-subtle);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--color-parchment-dim);
+      font-size: 0.88rem;
+      margin-top: auto;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      padding: 1.5rem;
+    }
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-card {
+      background: var(--color-panel);
+      border: var(--border-brass-strong);
+      border-radius: 8px;
+      width: 90%;
+      max-width: 440px;
+      padding: 1.75rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.9);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    @media (max-width: 768px) {
+      .hamburger { display: block; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--color-coal);
+        flex-direction: column;
+        padding: 1.5rem;
+        border-bottom: var(--border-brass-subtle);
+      }
+      .nav-links.mobile-open { display: flex; }
+      .location-section { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .menu-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <nav class="navbar">
+    <a href="#" class="brand-logo" onclick="switchTab('home'); return false;">
+      <span data-i18n="brand">Qahwe Mazbota</span>
+    </a>
+
+    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a class="nav-link active" data-tab="home" onclick="switchTab('home')" data-i18n="nav_home">Home</a></li>
+      <li><a class="nav-link" data-tab="about" onclick="switchTab('about')" data-i18n="nav_about">About Us</a></li>
+      <li><a class="nav-link" data-tab="menu" onclick="switchTab('menu')" data-i18n="nav_menu">Menu</a></li>
+      <li><a class="nav-link" data-tab="events" onclick="switchTab('events')" data-i18n="nav_events">Events & Reservations</a></li>
+      <li><a class="nav-link" data-tab="admin" onclick="switchTab('admin')" data-i18n="nav_admin">Admin</a></li>
+    </ul>
+
+    <button class="lang-toggle-btn" id="langToggleBtn" onclick="toggleLanguage()">
+      🌐 <span id="langText">AR</span>
+    </button>
+  </nav>
+
+  <!-- TAB 1: HOME -->
+  <section id="tab-home" class="tab-content active">
+    <div class="hero-section">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <span class="eyebrow" data-i18n="hero_eyebrow">Est. in a back room that smelled of cardamom and brass</span>
+        <h1 class="hero-title" data-i18n="brand">Qahwe Mazbota</h1>
+        <p class="hero-tagline" data-i18n="hero_tagline">Coffee, desserts, and a live jazz set every night worth staying out for.</p>
+        <div class="hero-actions">
+          <button class="btn btn-brass" onclick="switchTab('menu')" data-i18n="hero_btn_menu">View the Menu</button>
+          <button class="btn btn-outline" onclick="switchTab('events')" data-i18n="hero_btn_reserve">Reserve a Table</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: ABOUT US -->
+  <section id="tab-about" class="tab-content">
+    <div class="header-band lattice-pattern">
+      <span class="eyebrow" data-i18n="about_eyebrow">A coffeehouse that kept its lights low</span>
+      <h1 data-i18n="about_title">Our Story</h1>
+    </div>
+
+    <div class="container">
+      <div class="about-grid reveal-on-scroll">
+        <div>
+          <span class="eyebrow" data-i18n="about_since">Since 2016</span>
+          <h2 style="font-size: 2rem; margin-bottom: 1rem;" data-i18n="about_h2_1">A Sanctuary for Coffee & Slow Hours</h2>
+          <p style="color: var(--color-parchment-dim); margin-bottom: 1rem;" data-i18n="about_p1">
+            Qahwe Mazbota opened in the autumn of 2016, tucked quietly above an old print shop in Al-Shaalan. It began with three copper ibriqs, a secondhand upright piano, and a simple commitment: brewing Arabic coffee with precise cardamom balance — "just right" — for people who needed a room without urgency.
+          </p>
+          <p style="color: var(--color-parchment-dim);" data-i18n="about_p2">
+            As midnight approached, the espresso machine gave way to local musicians, poets, and travelers. Over eight years, our back room expanded into a cherished intimate jazz room, retaining its dim lights, aged brass fixtures, and soft parchment warmth.
+          </p>
+        </div>
+      </div>
+
+      <div class="section-divider"><span>✦</span></div>
+
+      <div style="text-align: center; max-width: 700px; margin: 0 auto 3rem;" class="reveal-on-scroll">
+        <span class="eyebrow" data-i18n="venue_eyebrow">The Venue</span>
+        <h2 style="font-size: 2.2rem; margin-bottom: 1rem;" data-i18n="venue_title"> Some Seats, Brass Fixtures & Reclaimed Wood</h2>
+        <p style="color: var(--color-parchment-dim);" data-i18n="venue_desc">
+          Designed with Levantine hospitality and speakeasy intimacy. Every corner is crafted for soft conversations, slow coffee sipping, and unobstructed views of the nightly quartet.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+       <div class="gallery-tile tile-bar reveal-on-scroll" style="transition-delay:0.02s"></div>
+        <div class="gallery-tile tile-stage reveal-on-scroll" style="transition-delay:0.08s"></div>
+        <div class="gallery-tile tile-ibriq reveal-on-scroll" style="transition-delay:0.14s"></div>
+        <div class="gallery-tile tile-art reveal-on-scroll" style="transition-delay:0.2s"></div>
+        <div class="gallery-tile tile-dessert reveal-on-scroll" style="transition-delay:0.26s"></div>
+        <div class="gallery-tile tile-booth reveal-on-scroll" style="transition-delay:0.32s"></div>
+      </div>
+
+      <div class="reviews-summary reveal-on-scroll">
+        <span class="eyebrow" data-i18n="rev_eyebrow">Guest Experiences</span>
+        <h3 style="font-size: 1.8rem; margin-bottom: 0.5rem;" data-i18n="rev_heading">4.5 ★★★★★ Summary</h3>
+        <p class="mono-font" style="color: var(--color-brass-light); font-size: 0.9rem;" data-i18n="rev_count">Based on 128 reviews on Google Maps</p>
+        <p style="font-size: 0.8rem; color: var(--color-parchment-dim); margin-top: 0.25rem;" data-i18n="rev_note">Imported from Google Maps</p>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="card-panel reveal-on-scroll" style="transition-delay:0.05s">
+          <div class="stars">★★★★★</div>
+          <strong style="display:block; margin: 0.4rem 0 0.2rem;">Sami K.</strong>
+          <span class="mono-font" style="font-size: 0.75rem; color: var(--color-parchment-dim);">2 weeks ago</span>
+          <p style="font-size: 0.9rem; color: var(--color-parchment-dim); margin-top: 0.5rem;" data-i18n="rev_1_text">"Best Arabic coffee in Beirut. The cardamom is perfectly balanced and the nightly jazz sets create an atmosphere unlike anywhere else."</p>
+        </div>
+        <div class="card-panel reveal-on-scroll" style="transition-delay:0.11s">
+          <div class="stars">★★★★★</div>
+          <strong style="display:block; margin: 0.4rem 0 0.2rem;">Maya T.</strong>
+          <span class="mono-font" style="font-size: 0.75rem; color: var(--color-parchment-dim);">1 month ago</span>
+          <p style="font-size: 0.9rem; color: var(--color-parchment-dim); margin-top: 0.5rem;" data-i18n="rev_2_text">"Intimate, nostalgic, and incredibly cozy. Try the Lotus Cheesecake with a Turkish coffee — absolute perfection."</p>
+        </div>
+        <div class="card-panel reveal-on-scroll" style="transition-delay:0.17s">
+          <div class="stars">★★★★☆</div>
+          <strong style="display:block; margin: 0.4rem 0 0.2rem;">Karim B.</strong>
+          <span class="mono-font" style="font-size: 0.75rem; color: var(--color-parchment-dim);">1 month ago</span>
+          <p style="font-size: 0.9rem; color: var(--color-parchment-dim); margin-top: 0.5rem;" data-i18n="rev_3_text">"The live jazz quartet on Thursday was phenomenal. Make sure to reserve early, seating fills up fast!"</p>
+        </div>
+        <div class="card-panel reveal-on-scroll" style="transition-delay:0.23s">
+          <div class="stars">★★★★★</div>
+          <strong style="display:block; margin: 0.4rem 0 0.2rem;">Elena R.</strong>
+          <span class="mono-font" style="font-size: 0.75rem; color: var(--color-parchment-dim);">2 months ago</span>
+          <p style="font-size: 0.9rem; color: var(--color-parchment-dim); margin-top: 0.5rem;" data-i18n="rev_4_text">"A hidden jewel in Al-Shaalan. The warm brass accents and dim lighting make it ideal for late-night conversations."</p>
+        </div>
+        <div class="card-panel reveal-on-scroll" style="transition-delay:0.29s">
+          <div class="stars">★★★★★</div>
+          <strong style="display:block; margin: 0.4rem 0 0.2rem;">Nadim H.</strong>
+          <span class="mono-font" style="font-size: 0.75rem; color: var(--color-parchment-dim);">3 months ago</span>
+          <p style="font-size: 0.9rem; color: var(--color-parchment-dim); margin-top: 0.5rem;" data-i18n="rev_5_text">"The Qahwe Mazbota Special is legendary. Cardamom, saffron, and subtle rose water notes. Pure art."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: MENU -->
+  <section id="tab-menu" class="tab-content">
+    <div class="header-band lattice-pattern">
+      <span class="eyebrow" data-i18n="menu_eyebrow">Crafted Drinks & Artisanal Desserts</span>
+      <h1 data-i18n="menu_title">Our Menu</h1>
+    </div>
+
+    <div class="container">
+      <div class="menu-pills">
+        <button class="pill-btn active" id="pill-drinks" onclick="filterMenu('Drinks')" data-i18n="menu_pill_drinks">Drinks</button>
+        <button class="pill-btn" id="pill-desserts" onclick="filterMenu('Desserts')" data-i18n="menu_pill_desserts">Desserts</button>
+      </div>
+
+      <div id="menuContainer"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: EVENTS & RESERVATIONS -->
+  <section id="tab-events" class="tab-content">
+    <div class="header-band lattice-pattern">
+      <span class="eyebrow" data-i18n="events_eyebrow">Visit Us</span>
+      <h1 data-i18n="events_title">Our Jazz</h1>
+    </div>
+
+    <div class="container">
+      <span class="eyebrow" data-i18n="upcoming_jazz">Upcoming Jazz Nights</span>
+      <h2 style="font-size: 2rem; margin-bottom: 1.5rem;" data-i18n="this_week_stage">On Stage This Week</h2>
+
+      <div class="events-grid reveal-on-scroll" id="publicEventsList"></div>
+
+      <div class="section-divider"><span>✦</span></div>
+
+      <div style="max-width: 650px; margin: 0 auto;" class="card-panel">
+        <span class="eyebrow" data-i18n="res_eyebrow">Reserve Your Spot</span>
+        <h2 style="font-size: 1.8rem; margin-bottom: 1rem;" data-i18n="res_title">Book a Table</h2>
+        <p style="color: var(--color-parchment-dim); margin-bottom: 1.5rem; font-size: 0.9rem;" data-i18n="res_subtitle">
+          Reservations are held for 15 minutes past the booking time. For large parties (6+), please call us directly.
+        </p>
+
+        <form id="reservationForm" onsubmit="handleReservationSubmit(event)">
+          <div class="form-group">
+            <label data-i18n="form_name">Full Name</label>
+            <input type="text" id="resName" class="form-control" required placeholder="e.g. Layla Kassir">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label data-i18n="form_phone">WhatsApp Number</label>
+              <input type="tel" id="resPhone" class="form-control" required placeholder="09XX XXX XXX" pattern="0?9[0-9]{8}" title="مثال: 0912345678">
+              <span class="form-hint" data-i18n="form_phone_hint">Start with 09 — no need to add +963, we'll confirm your booking on WhatsApp.</span>
+            </div>
+            <div class="form-group">
+              <label data-i18n="form_guests">Number of Guests</label>
+              <input type="number" id="resGuests" class="form-control" min="1" max="10" value="2" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label data-i18n="form_date">Date</label>
+              <input type="date" id="resDate" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label data-i18n="form_time">Time</label>
+              <input type="time" id="resTime" class="form-control" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label data-i18n="form_notes">Special Requests / Notes</label>
+            <textarea id="resNotes" class="form-control" rows="3" placeholder="Preferred seating, anniversaries, etc."></textarea>
+          </div>
+          <button type="submit" class="btn btn-brass" style="width: 100%;" data-i18n="form_submit">Request Reservation</button>
+        </form>
+
+        <div id="resSuccessMsg" style="display: none; margin-top: 1rem; padding: 1rem; background: rgba(92, 122, 107, 0.2); border: 1px solid var(--color-verdigris); border-radius: 6px; color: var(--color-parchment); text-align: center;" data-i18n="res_success">
+          Request sent! We'll confirm with you on WhatsApp once it's reviewed.
+        </div>
+
+        <div id="resWhatsappBox" class="whatsapp-confirm-box" style="display:none;">
+          <a id="resWhatsappLink" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">
+            💬 <span data-i18n="btn_confirm_whatsapp">Confirm via WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="location-section reveal-on-scroll">
+        <div>
+          <span class="eyebrow" data-i18n="loc_eyebrow">Find Us</span>
+          <h2 style="font-size: 1.8rem; margin-bottom: 1rem;" data-i18n="loc_title">Al-Shaalan, Damascus</h2>
+          <p style="color: var(--color-parchment-dim); margin-bottom: 1.5rem;" data-i18n="loc_desc">
+            Located On Dar Al-Salam Street, behind the Parliament Building, Al-Shaalan
+          </p>
+
+          <h4 style="color: var(--color-brass-light); margin-bottom: 0.5rem;" data-i18n="hours_title">Operating Hours</h4>
+          <table style="width: 100%; font-size: 0.9rem; color: var(--color-parchment-dim); margin-bottom: 1.5rem;" class="mono-font">
+            <tr>
+              <td style="padding: 0.2rem 0;" data-i18n="hours_mon_wed">Mon – Wed:</td>
+              <td style="padding: 0.2rem 0; text-align: right;">9:00 AM – 11:00 PM</td>
+            </tr>
+            <tr>
+              <td style="padding: 0.2rem 0;" data-i18n="hours_thu_sun">Thu – Sun:</td>
+              <td style="padding: 0.2rem 0; text-align: right;">9:00 AM – 1:00 AM</td>
+            </tr>
+          </table>
+
+        </div>
+
+        <div>
+          <iframe 
+            class="map-frame" 
+            src="https://maps.google.com/maps?q=%D9%82%D9%87%D9%88%D8%A9%20%D9%85%D8%B2%D8%A8%D9%88%D8%B7%D8%A9%2C%20Al%20Majlis%20El%20Nyaby%2C%20Damascus%2C%20Syria&z=16&output=embed" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+
+      <!-- CONNECT / SOCIAL & CONTACT HUB -->
+      <div class="connect-section reveal-on-scroll">
+        <span class="eyebrow" data-i18n="connect_eyebrow">Stay Connected</span>
+        <h2 style="font-size: 1.7rem; margin-bottom: 0.5rem;" data-i18n="connect_title">Follow & Find Us</h2>
+        <p style="color: var(--color-parchment-dim); font-size: 0.9rem; max-width: 500px; margin: 0 auto;" data-i18n="connect_desc">
+          Catch nightly lineups on our socials, or get turn-by-turn directions straight to Al-Shaalan.
+        </p>
+
+        <div class="contact-hub">
+          <a href="tel:+963113324089" class="contact-badge" id="phoneLink">
+            <span class="contact-badge-icon">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.9 21 3 13.1 3 3.5c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1L6.6 10.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="contact-badge-text">
+              <strong data-i18n="contact_phone_label">Call Us</strong>
+              <span class="mono-font">+963 11 332 4089</span>
+            </span>
+          </a>
+
+          <a href="mailto:houmi10@gmail.com" class="contact-badge" id="emailLink">
+            <span class="contact-badge-icon">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m3.5 6 8.5 7 8.5-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="contact-badge-text">
+              <strong data-i18n="contact_email_label">Email Us</strong>
+              <span class="mono-font">houmi10@gmail.com</span>
+            </span>
+          </a>
+
+          <!-- Update these hrefs with the real profile / map links -->
+          <a href="https://www.facebook.com/share/1H1oM9LmpM/" target="_blank" rel="noopener" class="contact-badge" id="facebookLink">
+            <span class="contact-badge-icon">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 8.5h2.5V5.3c-.4-.1-1.8-.2-2.7-.2-2.7 0-4.5 1.6-4.5 4.6v2.4H6.5v3.4h2.8V21h3.5v-5.5h2.7l.4-3.4h-3.1v-2c0-1 .3-1.6 1.2-1.6Z" fill="currentColor"/></svg>
+            </span>
+            <span class="contact-badge-text">
+              <strong data-i18n="social_facebook">Facebook</strong>
+              <span data-i18n="contact_social_hint_fb">@qahwemazbota</span>
+            </span>
+          </a>
+
+          <a href="https://www.instagram.com/ahwehmazbouta?igsh=NjNqd2tzZ3Z3cHdh" target="_blank" rel="noopener" class="contact-badge" id="instagramLink">
+            <span class="contact-badge-icon">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.6" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>
+            </span>
+            <span class="contact-badge-text">
+              <strong data-i18n="social_instagram">Instagram</strong>
+              <span data-i18n="contact_social_hint_ig">@qahwemazbota</span>
+            </span>
+          </a>
+          <a href="https://maps.app.goo.gl/ZJGRQ4PSEBJBPDy66" target="_blank" rel="noopener" class="contact-badge" id="mapsLink">
+            <span class="contact-badge-icon">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg>
+            </span>
+            <span class="contact-badge-text">
+              <strong data-i18n="social_maps">Open in Google Maps</strong>
+              <span data-i18n="loc_title">Al-Shaalan, Damascus</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: ADMIN -->
+  <section id="tab-admin" class="tab-content">
+    <div class="header-band lattice-pattern">
+      <span class="eyebrow" data-i18n="admin_eyebrow">Management Console</span>
+      <h1 data-i18n="admin_title">House Administration</h1>
+    </div>
+
+    <div class="container">
+      <div id="adminLoginPanel" class="card-panel admin-auth-card">
+        <span class="eyebrow" data-i18n="admin_gate_eyebrow">Restricted Access</span>
+        <h2 style="margin-bottom: 1rem;" data-i18n="admin_gate_title">Staff Portal</h2>
+        <p style="color: var(--color-parchment-dim); font-size: 0.9rem; margin-bottom: 1.5rem;" data-i18n="admin_gate_desc">
+          Enter password to unlock event schedules, reservation logs, and menu editing.
+        </p>
+
+        <form onsubmit="handleAdminLogin(event)">
+          <div class="form-group">
+            <input type="password" id="adminPassword" class="form-control" placeholder="" required>
+          </div>
+          <button type="submit" class="btn btn-brass" style="width: 100%;" data-i18n="admin_login_btn">Unlock Dashboard</button>
+        </form>
+        <p id="adminAuthError" style="color: var(--color-burgundy); font-size: 0.85rem; margin-top: 0.75rem; display: none;" data-i18n="admin_error">
+          Incorrect password.
+        </p>
+      </div>
+
+      <div id="adminDashboard" style="display: none;">
+        <div class="admin-header-bar">
+          <div>
+            <span class="eyebrow" style="margin:0;" data-i18n="admin_session_active">Active Session</span>
+            <h3 data-i18n="admin_welcome">Welcome, Administrator</h3>
+          </div>
+          <button class="btn btn-burgundy btn-sm" onclick="handleAdminLogout()" data-i18n="admin_logout">Logout Session</button>
+        </div>
+
+        <div class="admin-tabs">
+          <button class="admin-tab-btn active" id="admTabBtn-events" onclick="switchAdminTab('events')" data-i18n="adm_tab_events">Jazz Events Management</button>
+          <button class="admin-tab-btn" id="admTabBtn-res" onclick="switchAdminTab('res')" data-i18n="adm_tab_res">Reservations Management</button>
+          <button class="admin-tab-btn" id="admTabBtn-menu" onclick="switchAdminTab('menu')" data-i18n="adm_tab_menu">Menu Management</button>
+        </div>
+
+        <div id="admSubTab-events">
+          <div class="card-panel" style="margin-bottom: 2rem;">
+            <h3 style="margin-bottom: 1rem;" data-i18n="adm_add_event">Add New Jazz Event</h3>
+            <form onsubmit="handleAddEvent(event)">
+              <div class="form-row">
+                <div class="form-group">
+                  <label data-i18n="adm_event_title">Band / Show Title</label>
+                  <input type="text" id="eventTitleInput" class="form-control" required placeholder="e.g. Layla & The Late Set">
+                </div>
+                <div class="form-group">
+                  <label data-i18n="adm_event_date">Date Text</label>
+                  <input type="text" id="eventDateInput" class="form-control" required placeholder="e.g. Thu, Aug 14">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label data-i18n="adm_event_time">Time</label>
+                  <input type="text" id="eventTimeInput" class="form-control" required placeholder="e.g. 9:00 PM – 11:30 PM">
+                </div>
+                <div class="form-group">
+                  <label data-i18n="adm_event_desc">Description</label>
+                  <input type="text" id="eventDescInput" class="form-control" required placeholder="e.g. Smooth vocal jazz and acoustic bass">
+                </div>
+              </div>
+              <div class="form-group">
+                <label data-i18n="adm_event_image">Event Image (optional)</label>
+                <input type="file" id="eventImageInput" class="form-control" accept="image/*">
+                <span class="form-hint" data-i18n="adm_event_image_hint_add">Shown on the public event card.</span>
+              </div>
+              <button type="submit" class="btn btn-brass btn-sm" data-i18n="adm_btn_add_event">Publish Event</button>
+            </form>
+          </div>
+
+          <h3>Active Scheduled Events</h3>
+          <div class="data-table-container" style="margin-top: 1rem;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-i18n="tbl_title">Title</th>
+                  <th data-i18n="tbl_date">Date</th>
+                  <th data-i18n="tbl_time">Time</th>
+                  <th data-i18n="tbl_image">Image</th>
+                  <th data-i18n="tbl_actions">Action</th>
+                </tr>
+              </thead>
+              <tbody id="admEventsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="admSubTab-res" style="display: none;">
+          <h3>Pending Reservation Requests</h3>
+          <div class="data-table-container" style="margin: 1rem 0 2rem;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-i18n="tbl_guest">Guest</th>
+                  <th data-i18n="tbl_phone">WhatsApp</th>
+                  <th data-i18n="tbl_date_time">Date & Time</th>
+                  <th data-i18n="tbl_guests_count">Party Size</th>
+                  <th data-i18n="tbl_notes">Notes</th>
+                  <th data-i18n="tbl_actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admPendingResTableBody"></tbody>
+            </table>
+          </div>
+
+          <h4 style="color: var(--color-brass-light);" data-i18n="wa_log_heading">💬 WhatsApp Notification Log</h4>
+          <div class="sms-log-box" id="smsLogBox">
+            <div style="opacity: 0.5;" data-i18n="wa_empty">No WhatsApp notifications sent in this session yet.</div>
+          </div>
+
+          <h3 style="margin-top: 3rem;" data-i18n="past_requests_heading">Past Request History</h3>
+          <div class="data-table-container" style="margin-top: 1rem;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-i18n="tbl_guest">Guest</th>
+                  <th data-i18n="tbl_date_time">Date & Time</th>
+                  <th data-i18n="tbl_status">Status</th>
+                </tr>
+              </thead>
+              <tbody id="admPastResTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="admSubTab-menu" style="display: none;">
+          <div class="card-panel" style="margin-bottom: 2rem;">
+            <h3 style="margin-bottom: 1rem;" data-i18n="adm_add_menu">Add New Menu Item</h3>
+            <form onsubmit="handleAddMenuItem(event)">
+              <div class="form-row">
+                <div class="form-group">
+                  <label data-i18n="adm_item_name">Item Name</label>
+                  <input type="text" id="menuNameInput" class="form-control" required placeholder="e.g. Saffron Latte">
+                </div>
+                <div class="form-group">
+                  <label data-i18n="adm_item_price">Price ($)</label>
+                  <input type="number" step="0.25" id="menuPriceInput" class="form-control" required placeholder="e.g. 5.50">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label data-i18n="adm_item_group">Group</label>
+                  <select id="menuGroupInput" class="form-control" required>
+                    <option value="Drinks">Drinks</option>
+                    <option value="Desserts">Desserts</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label data-i18n="adm_item_cat">Sub Category</label>
+                  <input type="text" id="menuCatInput" class="form-control" required placeholder="e.g. Coffees, Cheesecakes, Crepes">
+                </div>
+              </div>
+              <div class="form-group">
+                <label data-i18n="adm_item_ing">Ingredients (Comma separated)</label>
+                <input type="text" id="menuIngInput" class="form-control" required placeholder="e.g. Espresso, Cardamom, Steamed Milk, Saffron Threads">
+              </div>
+              <button type="submit" class="btn btn-brass btn-sm" data-i18n="adm_btn_add_menu">Add to Public Menu</button>
+            </form>
+          </div>
+
+          <h3>Current Live Menu Items</h3>
+          <div class="data-table-container" style="margin-top: 1rem;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-i18n="tbl_item">Item Name</th>
+                  <th data-i18n="tbl_group">Group</th>
+                  <th data-i18n="tbl_cat">Category</th>
+                  <th data-i18n="tbl_price">Price</th>
+                  <th data-i18n="tbl_actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admMenuTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EDIT PRICE MODAL -->
+  <div class="modal-overlay" id="editPriceModal">
+    <div class="modal-card">
+      <h3 style="margin-bottom: 1rem;" data-i18n="modal_edit_price_title">Edit Item Price</h3>
+      <div class="form-group">
+        <label id="editPriceItemName" style="color: var(--color-brass-light); font-weight: 600;"></label>
+        <input type="number" step="0.25" id="editPriceValue" class="form-control" style="margin-top: 0.5rem;" required>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1.5rem;">
+        <button class="btn btn-outline btn-sm" onclick="closeEditPriceModal()" data-i18n="btn_cancel">Cancel</button>
+        <button class="btn btn-brass btn-sm" onclick="saveEditedPrice()" data-i18n="btn_save">Save Price</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT EVENT MODAL -->
+  <div class="modal-overlay" id="editEventModal">
+    <div class="modal-card">
+      <h3 style="margin-bottom: 1rem;" data-i18n="modal_edit_event_title">Edit Jazz Event</h3>
+      <div class="form-group">
+        <label data-i18n="adm_event_title">Band / Show Title</label>
+        <input type="text" id="eeTitleInput" class="form-control" required>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label data-i18n="adm_event_date">Date Text</label>
+          <input type="text" id="eeDateInput" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label data-i18n="adm_event_time">Time</label>
+          <input type="text" id="eeTimeInput" class="form-control" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label data-i18n="adm_event_desc">Description</label>
+        <input type="text" id="eeDescInput" class="form-control" required>
+      </div>
+      <div class="form-group">
+        <label data-i18n="adm_event_image">Event Image (optional)</label>
+        <input type="file" id="eeImageInput" class="form-control" accept="image/*">
+        <span class="form-hint" data-i18n="adm_event_image_hint_edit">Leave empty to keep the current image.</span>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1.5rem;">
+        <button class="btn btn-outline btn-sm" onclick="closeEditEventModal()" data-i18n="btn_cancel">Cancel</button>
+        <button class="btn btn-brass btn-sm" onclick="saveEditedEvent()" data-i18n="btn_save_event">Save Event</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIREBASE LIBRARIES (must load before the main script below) -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+
+  <!-- VANILLA JAVASCRIPT LOGIC (single script, includes Firebase sync) -->
+  <script>
+    let currentLang = localStorage.getItem('qm_lang') || 'en';
+    let isAdminLoggedIn = false;
+    let editingMenuItemId = null;
+    let editingEventId = null;
+
+    // ==== Firebase setup ====
+    const firebaseConfig = {
+      apiKey: "AIzaSyAykHN8WoLg1zXgnGUJrX-J13btDmR5qk8",
+      authDomain: "laithmazbot.firebaseapp.com",
+      databaseURL: "https://laithmazbot-default-rtdb.firebaseio.com",
+      projectId: "laithmazbot",
+      storageBucket: "laithmazbot.firebasestorage.app",
+      messagingSenderId: "392454723965",
+      appId: "1:392454723965:web:24cdc932296c37e9cbd414",
+      measurementId: "G-P5XC0HL8HS"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    // ==== Easy-to-update contact / integration constants ====
+    // Update these to point to your real WhatsApp business number and social profiles.
+    // RESTAURANT_WHATSAPP_NUMBER must be digits only in international format (country code 963 for Syria + number, no "+", no leading 0).
+    const RESTAURANT_WHATSAPP_NUMBER = '963991234567';
+    const SOCIAL_FACEBOOK_URL = 'https://www.facebook.com/share/1H1oM9LmpM/';
+    const SOCIAL_INSTAGRAM_URL = 'https://www.instagram.com/ahwehmazbouta?igsh=NjNqd2tzZ3Z3cHdh';
+    const GOOGLE_MAPS_URL = 'https://maps.app.goo.gl/ZJGRQ4PSEBJBPDy66';
+
+    // Default Menu State with Arabic Translation Mapping
+    const defaultMenuItems = [
+      // Drinks - Coffees
+      { id: 1, name: 'Espresso', name_ar: 'إسبريسو', group: 'Drinks', category: 'Coffees', category_ar: 'أنواع القهوة', price: 3.50, ingredients: ['Dark roast specialty beans', 'Filtered hot spring water'], ingredients_ar: ['حبوب بني محمصة مخصصة', 'ماء ينبوع مصفى ساخن'] },
+      { id: 2, name: 'Cappuccino', name_ar: 'كابوتشينو', group: 'Drinks', category: 'Coffees', category_ar: 'أنواع القهوة', price: 4.50, ingredients: ['Espresso shot', 'Steamed whole milk', 'Dense velvety foam'], ingredients_ar: ['جرعة إسبريسو', 'حليب كامل الدسم مبخر', 'رغوة مخملية كثيفة'] },
+      { id: 3, name: 'Café Latte', name_ar: 'كافيه لاتيه', group: 'Drinks', category: 'Coffees', category_ar: 'أنواع القهوة', price: 4.75, ingredients: ['Double espresso shot', 'Silky steamed milk', 'Micro-foam layer'], ingredients_ar: ['جرعة إسبريسو مضاعفة', 'حليب مبخر حريري', 'طبقة رغوة ناعمة'] },
+      { id: 4, name: 'Turkish Coffee', name_ar: 'قهوة تركية', group: 'Drinks', category: 'Coffees', category_ar: 'أنواع القهوة', price: 3.75, ingredients: ['Finely ground Arabica beans', 'Cardamom infusion', 'Unfiltered copper ibriq brew'], ingredients_ar: ['حبوب أرابيكا مطحونة ناعماً', 'منقوع الهيل', 'مغلي في ركوة نحاسية غير مصفى'] },
+      { id: 5, name: 'Qahwe Mazbota Special', name_ar: 'قهوة مزبوطة الخاصة', group: 'Drinks', category: 'Coffees', category_ar: 'أنواع القهوة', price: 5.50, ingredients: ['Traditional Arabic coffee', 'Green cardamom', 'Saffron threads', 'Rose water mist'], ingredients_ar: ['قهوة عربية تقليدية', 'هيل أخضر', 'خيوط الزعفران', 'رشة ماء ورد'] },
+      { id: 6, name: 'Americano', name_ar: 'أمريكانو', group: 'Drinks', category: 'Coffees', category_ar: 'أنواع القهوة', price: 3.75, ingredients: ['Double espresso', 'Hot purified water'], ingredients_ar: ['إسبريسو مضاعف', 'ماء نقي ساخن'] },
+
+      // Drinks - Shakes
+      { id: 7, name: 'Chocolate Shake', name_ar: 'شيك الشوكولاتة', group: 'Drinks', category: 'Shakes', category_ar: 'المخفوقات (الميلك شيك)', price: 6.00, ingredients: ['Artisanal dark cocoa', 'Vanilla bean gelato', 'Fresh cream'], ingredients_ar: ['كاكاو داكن فاخر', 'جيلاتو بذور الفانيليا', 'كريمة طازجة'] },
+      { id: 8, name: 'Caramel Shake', name_ar: 'شيك الكراميل', group: 'Drinks', category: 'Shakes', category_ar: 'المخفوقات (الميلك شيك)', price: 6.00, ingredients: ['House-salted caramel syrup', 'Whole milk', 'Whipped cream drizzle'], ingredients_ar: ['شراب كراميل مملح منزلي', 'حليب كامل الدسم', 'لمسة كريمة مخفوقة'] },
+      { id: 9, name: 'Pistachio Shake', name_ar: 'شيك الفستق الحلبي', group: 'Drinks', category: 'Shakes', category_ar: 'المخفوقات (الميلك شيك)', price: 6.50, ingredients: ['Real Lebanese pistachio paste', 'Vanilla ice cream', 'Crushed pistachios'], ingredients_ar: ['عجين الفستق الحلبي اللبناني الأصلي', 'آيس كريم فانيليا', 'فستق حلبي مجروش'] },
+      { id: 10, name: 'Vanilla Bean Shake', name_ar: 'شيك الفانيليا', group: 'Drinks', category: 'Shakes', category_ar: 'المخفوقات (الميلك شيك)', price: 5.50, ingredients: ['Madagascar bourbon vanilla', 'Fresh cream', 'Organic milk'], ingredients_ar: ['فانيليا مدغشقر بوربون', 'كريمة طازجة', 'حليب عضوي'] },
+
+      // Desserts - Cheesecakes
+      { id: 11, name: 'Classic New York Cheesecake', name_ar: 'تشيز كيك نيويورك الكلاسيكي', group: 'Desserts', category: 'Cheesecakes', category_ar: 'التشيز كيك', price: 7.00, ingredients: ['Cream cheese mantle', 'Graham cracker crust', 'Vanilla extract'], ingredients_ar: ['طبقة جبن كريمي غنية', 'قاعدة بسكويت جراهام', 'خلاصة الفانيليا'] },
+      { id: 12, name: 'Nutella Cheesecake', name_ar: 'تشيز كيك نوتيلا', group: 'Desserts', category: 'Cheesecakes', category_ar: 'التشيز كيك', price: 7.50, ingredients: ['Nutella hazelnut swirl', 'Chocolate crust', 'Toasted hazelnut crumble'], ingredients_ar: ['دوامات نوتيلا بالبندق', 'قاعدة شوكولاتة', 'فتات البندق المحمص'] },
+      { id: 13, name: 'Red Velvet Cheesecake', name_ar: 'تشيز كيك ريد فيلفيت', group: 'Desserts', category: 'Cheesecakes', category_ar: 'التشيز كيك', price: 7.50, ingredients: ['Cocoa sponge layer', 'Tangy cream cheese', 'Dark chocolate shavings'], ingredients_ar: ['طبقة كيك الإسفنجي بالكاكاو', 'جبن كريمي منعش', 'رقائق شوكولاتة داكنة'] },
+      { id: 14, name: 'Lotus Biscoff Cheesecake', name_ar: 'تشيز كيك لوتس بسكوف', group: 'Desserts', category: 'Cheesecakes', category_ar: 'التشيز كيك', price: 7.75, ingredients: ['Biscoff cookie crust', 'Spiced speculoos butter swirl', 'Whole Lotus cookie topper'], ingredients_ar: ['قاعدة بسكويت لوتس', 'زبدة سبيكولوس المتبلة', 'قطعة بسكويت لوتس كاملة'] },
+
+      // Desserts - Crepes
+      { id: 15, name: 'Nutella Banana Crepe', name_ar: 'كريب نوتيلا بالموز', group: 'Desserts', category: 'Crepes', category_ar: 'الكريب', price: 6.50, ingredients: ['Hand-spun thin crepe', 'Warm Nutella', 'Sliced bananas', 'Powdered sugar'], ingredients_ar: ['رقائق كريب رفيعة', 'نوتيلا دافئة', 'شرائح موز طازجة', 'سكر ناعم'] },
+      { id: 16, name: 'Strawberry Crepe', name_ar: 'كريب الفراولة', group: 'Desserts', category: 'Crepes', category_ar: 'الكريب', price: 6.75, ingredients: ['Fresh strawberry slices', 'House berry reduction', 'Whipped cream'], ingredients_ar: ['شرائح فراولة طازجة', 'صوص التوت العليق المنزلي', 'كريمة مخفوقة'] },
+      { id: 17, name: 'Lotus Crepe', group: 'Desserts', category: 'Crepes', category_ar: 'الكريب', price: 6.75, ingredients: ['Melted Lotus spread', 'Crushed speculoos cookies', 'Vanilla drizzle'], ingredients_ar: ['زبدة لوتس مذابة', 'بسكويت سبيكولوس مطحون', 'خطوط الفانيليا'] },
+      { id: 18, name: 'Mixed Berries Crepe', group: 'Desserts', category: 'Crepes', category_ar: 'الكريب', price: 7.00, ingredients: ['Blueberries', 'Raspberries', 'Wild blackberries', 'Honey drizzle'], ingredients_ar: ['توت أزرق', 'توت عليق', 'توت بري أسود', 'لمسة عسل طبيعي'] }
+    ];
+
+    const defaultEvents = [
+      { id: 101, title: 'The Blue Note Trio', title_ar: 'ثلاثي البلو نوت', date: 'Thu, Aug 13', date_ar: 'الخميس، ١٣ أغسطس', time: '9:00 PM – 11:30 PM', time_ar: '٩:٠٠ م – ١١:٣٠ م', description: 'Classic Bebop and Levantine rhythmic interpretations on double bass & piano.', description_ar: 'عزف بيبوب كلاسيكي وإيقاعات مشرقية على البيانو والكونترباس.', image: null },
+      { id: 102, title: 'Layla & the Late Set', title_ar: 'ليلى والسهرة المتأخرة', date: 'Fri, Aug 14', date_ar: 'الجمعة، ١٤ أغسطس', time: '9:30 PM – 12:30 AM', time_ar: '٩:٣٠ م – ١٢:٣٠ ص', description: 'Smooth Arabic vocal jazz fusion featuring guest tenor saxophone.', description_ar: 'جاز غنائي عربي ساحر بمشاركة عازف الساكسفون التينور.', image: null },
+      { id: 103, title: 'Sahara Swing Quartet', title_ar: 'رباعي سوهارا سوينغ', date: 'Sat, Aug 15', date_ar: 'السبت، ١٥ أغسطس', time: '9:00 PM – 1:00 AM', time_ar: '٩:٠٠ م – ١:٠٠ ص', description: 'High-energy modal jazz with oriental percussion accents.', description_ar: 'جاز حيوي بأسلوب المودال مع إيقاعات شرقية حية.', image: null }
+    ];
+
+    const defaultReservations = [
+      { id: 201, name: 'Ziad Rahbani', phone: '0994445556', date: '2026-08-14', time: '21:30', guests: 4, notes: 'Stage-side table requested.', status: 'pending' },
+      { id: 202, name: 'Nour El Huda', phone: '0938889990', date: '2026-08-15', time: '22:00', guests: 2, notes: 'Celebrating anniversary.', status: 'pending' }
+    ];
+
+    let menuItems = JSON.parse(localStorage.getItem('qm_menu')) || defaultMenuItems;
+    let events = JSON.parse(localStorage.getItem('qm_events')) || defaultEvents;
+    let reservations = JSON.parse(localStorage.getItem('qm_reservations')) || defaultReservations;
+    let whatsappLogs = JSON.parse(localStorage.getItem('qm_whatsapp_logs')) || [];
+
+    // saveData: keeps events/reservations/logs in this browser's localStorage (as before),
+    // AND pushes the menu to Firebase so every visitor on every device sees the same menu.
+    function saveData() {
+      localStorage.setItem('qm_menu', JSON.stringify(menuItems));
+      localStorage.setItem('qm_events', JSON.stringify(events));
+      localStorage.setItem('qm_reservations', JSON.stringify(reservations));
+      localStorage.setItem('qm_whatsapp_logs', JSON.stringify(whatsappLogs));
+
+      const itemsMap = {};
+      menuItems.forEach(item => {
+        if (item && item.id) itemsMap[item.id] = item;
+      });
+      db.ref('menuItems').set(itemsMap);
+    }
+
+    // Listens live to Firebase so any admin edit (add/delete/price change) on any device
+    // instantly updates the menu everyone sees, without needing a page reload.
+    function listenToFirebaseMenu() {
+      db.ref('menuItems').on('value', (snapshot) => {
+        const data = snapshot.val();
+        if (data) {
+          menuItems = Array.isArray(data) ? data : Object.keys(data).map(key => data[key]);
+          renderAdminMenuTable();
+          renderMenu();
+        } else if (menuItems && menuItems.length > 0) {
+          // Firebase is empty (first run) — push the current/default menu up once.
+          saveData();
+        }
+      });
+    }
+
+    // ==== Scroll reveal (fade + rise) ====
+    let revealObserver = null;
+    function initRevealObserver() {
+      if (revealObserver) return revealObserver;
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      return revealObserver;
+    }
+    function observeReveal(root) {
+      const obs = initRevealObserver();
+      const scope = root || document;
+      scope.querySelectorAll('.reveal-on-scroll:not(.revealed)').forEach(el => obs.observe(el));
+    }
+
+    // ==== Helpers ====
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function buildWhatsappLink(number, message) {
+      return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+    }
+
+    // Customers type their Syrian number starting with 09 (no +963).
+    // This converts whatever they typed into the full international digits wa.me needs.
+    function normalizeSyrianPhone(phone) {
+      let digits = (phone || '').replace(/[^0-9]/g, '');
+      if (digits.startsWith('00963')) digits = digits.slice(2);
+      if (digits.startsWith('963')) return digits;
+      if (digits.startsWith('0')) digits = digits.slice(1);
+      return '963' + digits;
+    }
+
+    const translations = {
+      en: {
+        brand: "Qahwe Mazbota",
+        nav_home: "Home",
+        nav_about: "About Us",
+        nav_menu: "Menu",
+        nav_events: "Events & Reservations",
+        nav_admin: "Admin",
+        hero_eyebrow: "Est. in a back room that smelled of cardamom and brass",
+        hero_tagline: "Coffee, desserts, and a live jazz set every night worth staying out for.",
+        hero_btn_menu: "View the Menu",
+        hero_btn_reserve: "Reserve a Table",
+        about_eyebrow: "A coffeehouse that kept its lights low",
+        about_title: "Our Story",
+        about_photo_label: "The Room, 8:45 PM",
+        about_photo_sub: "Al-shaalan · Damascus",
+        about_since: "Since 2016",
+        about_h2_1: "A Sanctuary for Coffee & Slow Hours",
+        about_p1: "Qahwe Mazbota opened in the autumn of 2016, tucked quietly above an old print shop in Al-Shaalan. It began with three copper ibriqs, a secondhand upright piano, and a simple commitment: brewing Arabic coffee with precise cardamom balance — \"just right\" — for people who needed a room without urgency.",
+        about_p2: "As midnight approached, the espresso machine gave way to local musicians, poets, and travelers. Over eight years, our back room expanded into a cherished intimate jazz room, retaining its dim lights, aged brass fixtures, and soft parchment warmth.",
+        venue_eyebrow: "The Venue",
+        venue_title: "Some Seats, Brass Fixtures & Reclaimed Wood",
+        venue_desc: "Designed with Levantine hospitality and speakeasy intimacy. Every corner is crafted for soft conversations, slow coffee sipping, and unobstructed views of the nightly quartet.",
+        gal_1: "The Bar",
+        gal_1_sub: "Polished Brass & Espresso",
+        gal_2: "The Stage",
+        gal_2_sub: "Acoustic Piano & Trio",
+        gal_3: "Cardamom & Brass",
+        gal_3_sub: "Traditional Copper Ibriqs",
+        gal_4: "Coffee Art",
+        gal_4_sub: "Micro-Foam Perfection",
+        gal_5: "Dessert Table",
+        gal_5_sub: "Fresh Baked Cheesecakes",
+        gal_6: "Corner Booth",
+        gal_6_sub: "Intimate Leather Seating",
+        rev_eyebrow: "Guest Experiences",
+        rev_heading: "4.5 ★★★★★ Summary",
+        rev_count: "Based on 128 reviews on Google Maps",
+        rev_note: "Imported from Google Maps",
+        rev_1_text: "\"Best Arabic coffee in Beirut. The cardamom is perfectly balanced and the nightly jazz sets create an atmosphere unlike anywhere else.\"",
+        rev_2_text: "\"Intimate, nostalgic, and incredibly cozy. Try the Lotus Cheesecake with a Turkish coffee — absolute perfection.\"",
+        rev_3_text: "\"The live jazz quartet on Thursday was phenomenal. Make sure to reserve early, seating fills up fast!\"",
+        rev_4_text: "\"A hidden jewel in Al-Shaalan. The warm brass accents and dim lighting make it ideal for late-night conversations.\"",
+        rev_5_text: "\"The Qahwe Mazbota Special is legendary. Cardamom, saffron, and subtle rose water notes. Pure art.\"",
+        menu_eyebrow: "Crafted Drinks & Artisanal Desserts",
+        menu_title: "Our Menu",
+        menu_pill_drinks: "Drinks",
+        menu_pill_desserts: "Desserts",
+        events_eyebrow: "Visit Us",
+        events_title: "Our Jazz",
+        upcoming_jazz: "Upcoming Jazz Nights",
+        this_week_stage: "On Stage This Week",
+        res_eyebrow: "Reserve Your Spot",
+        res_title: "Book a Table",
+        res_subtitle: "Reservations are held for 15 minutes past the booking time. For large parties (6+), please call us directly.",
+        form_name: "Full Name",
+        form_phone: "WhatsApp Number",
+        form_phone_hint: "Start with 09 — no need to add +963, we'll confirm your booking on WhatsApp.",
+        form_guests: "Number of Guests",
+        form_date: "Date",
+        form_time: "Time",
+        form_notes: "Special Requests / Notes",
+        form_submit: "Request Reservation",
+        res_success: "Request sent! We'll confirm with you on WhatsApp once it's reviewed.",
+        btn_confirm_whatsapp: "Confirm via WhatsApp",
+        connect_eyebrow: "Stay Connected",
+        connect_title: "Follow & Find Us",
+        connect_desc: "Catch nightly lineups on our socials, or get turn-by-turn directions straight to Al-Shaalan.",
+        social_facebook: "Facebook",
+        social_instagram: "Instagram",
+        social_maps: "Open in Google Maps",
+        contact_phone_label: "Call Us",
+        contact_email_label: "Email Us",
+        contact_social_hint_fb: "@qahwemazbota",
+        contact_social_hint_ig: "@qahwemazbota",
+        loc_eyebrow: "Find Us",
+        loc_title: "Al-shaalan, Damascus",
+        loc_desc: "Located On Dar Al-Salam Street, behind the Parliament Building, Al-Shaalan.",
+        hours_title: "Operating Hours",
+        hours_mon_wed: "Mon – Wed:",
+        hours_thu_sun: "Thu – Sun:",
+        admin_eyebrow: "Management Console",
+        admin_title: "House Administration",
+        admin_gate_eyebrow: "Restricted Access",
+        admin_gate_title: "Staff Portal",
+        admin_gate_desc: "Enter password to unlock event schedules, reservation logs, and menu editing.",
+        admin_login_btn: "Unlock Dashboard",
+        admin_error: "Incorrect password.",
+        admin_session_active: "Active Session",
+        admin_welcome: "Welcome, Administrator",
+        admin_logout: "Logout Session",
+        adm_tab_events: "Jazz Events Management",
+        adm_tab_res: "Reservations Management",
+        adm_tab_menu: "Menu Management",
+        adm_add_event: "Add New Jazz Event",
+        adm_event_title: "Band / Show Title",
+        adm_event_date: "Date Text",
+        adm_event_time: "Time",
+        adm_event_desc: "Description",
+        adm_event_image: "Event Image (optional)",
+        adm_event_image_hint_add: "Shown on the public event card.",
+        adm_event_image_hint_edit: "Leave empty to keep the current image.",
+        adm_btn_add_event: "Publish Event",
+        modal_edit_event_title: "Edit Jazz Event",
+        btn_save_event: "Save Event",
+        tbl_title: "Title",
+        tbl_date: "Date",
+        tbl_time: "Time",
+        tbl_image: "Image",
+        tbl_actions: "Action",
+        tbl_guest: "Guest",
+        tbl_phone: "WhatsApp",
+        tbl_date_time: "Date & Time",
+        tbl_guests_count: "Party Size",
+        tbl_notes: "Notes",
+        tbl_status: "Status",
+        wa_log_heading: "💬 WhatsApp Notification Log",
+        wa_empty: "No WhatsApp notifications sent in this session yet.",
+        past_requests_heading: "Past Request History",
+        adm_add_menu: "Add New Menu Item",
+        adm_item_name: "Item Name",
+        adm_item_price: "Price ($)",
+        adm_item_group: "Group",
+        adm_item_cat: "Sub Category",
+        adm_item_ing: "Ingredients (Comma separated)",
+        adm_btn_add_menu: "Add to Public Menu",
+        tbl_item: "Item Name",
+        tbl_group: "Group",
+        tbl_cat: "Category",
+        tbl_price: "Price",
+        modal_edit_price_title: "Edit Item Price",
+        btn_cancel: "Cancel",
+        btn_save: "Save Price",
+        footer_copy: "© 2026 Qahwe Mazbota · Al-Shaalan, Beirut · Coffee, Desserts & Nightly Live Jazz"
+      },
+      ar: {
+        brand: "قهوة مزبوطة",
+        nav_home: "الرئيسية",
+        nav_about: "من نحن",
+        nav_menu: "قائمة الطعام",
+        nav_events: "الفعاليات والحجوزات",
+        nav_admin: "الإدارة",
+        hero_eyebrow: "تأسست في غرفة خلفية تفوح برائحة الهيل والنحاس",
+        hero_tagline: "قهوة، حلويات، وحفلة جاز حية كل ليلة تستحق السهر من أجلها.",
+        hero_btn_menu: "استعرض القائمة",
+        hero_btn_reserve: "احجز طاولة",
+        about_eyebrow: "مقهى أبقى على أضوائه خافتة",
+        about_title: "قصتنا",
+        about_photo_label: "القاعة، ٨:٤٥ مساءً",
+        about_photo_sub: "الشعلان · دمشق",
+        about_since: "منذ عام ٢٠١٦",
+        about_h2_1: "ملاذ للقهوة والأوقات الهادئة",
+        about_p1: "افتتحت قهوة مزبوطة في خريف عام ٢٠١٦، فوق مطبعة قديمة في الشعلان. بدأت بثلاثة أباريق نحاسية، وبيانو عمودي مستعمل، والتزام بسيط: تحضير القهوة العربية بتوازن دقيق في الهيل — \"مزبوطة\" — لكل من يبحث عن مساحة بلا عجلة.",
+        about_p2: "مع اقتراب منتصف الليل، تفسح ماكينة الإسبريسو المجال للموسيقيين والشعراء. وعلى مدار ثماني سنوات، توسعت الغرفة الخلفية لتصبح غرفة جاز حميمة ومحبوبة، مع الحفاظ على أضوائها الخافتة، ولمسات النحاس المعتق، ودفء الورق القديم.",
+        venue_eyebrow: "المكان",
+        venue_title: "بعض المقاعد ، تفاصيل نحاسية وخشب معتق",
+        venue_desc: "صممت بأسلوب الضيافة المشرقية والدفء اللطيف. كل زاوية مصنوعة للأحاديث الهادئة، ورشف القهوة على مهل، ورؤية واضحة للفرقة الموسيقية الليلة.",
+        gal_1: "البار",
+        gal_1_sub: "نحاس مصقول وإسبريسو",
+        gal_2: "المسرح",
+        gal_2_sub: "بيانو أكوستيك وثلاثي جاز",
+        gal_3: "هيل ونحاس",
+        gal_3_sub: "أباريق نحاسية تقليدية",
+        gal_4: "فن القهوة",
+        gal_4_sub: "رغوة حليب مثالية",
+        gal_5: "طاولة الحلويات",
+        gal_5_sub: "تشيز كيك طازج مخبوز",
+        gal_6: "الركن الخاص",
+        gal_6_sub: "جلسة جلدية حميمة",
+        rev_eyebrow: "آراء الضيوف",
+        rev_heading: "تقييم ٤.٥ ★★★★★",
+        rev_count: "بناءً على ١٢٨ تقييماً على خرائط جوجل",
+        rev_note: "مستورد من خرائط جوجل",
+        rev_1_text: "\"أفضل قهوة عربية في بيروت. الهيل متوازن تماماً وعروض الجاز الليلية تضفي أجواءً لا مثيل لها.\"",
+        rev_2_text: "\"حميمي، حنون، ودافئ للغاية. جرب تشيز كيك اللوتس مع القهوة التركية — كمال مطلق.\"",
+        rev_3_text: "\"رباعي الجاز الحي يوم الخميس كان رائعاً. احرص على الحجز مبكراً فالأماكن تمتلئ بسرعة!\"",
+        rev_4_text: "\"جوهرة خفية في الشعلان. اللمسات النحاسية الدافئة والإضاءة الخافتة تجعله مثالياً للأحاديث المتأخرة.\"",
+        rev_5_text: "\"قهوة مزبوطة الخاصة أسطورية. نكهات الهيل والزعفران ولمسة ماء الورد. فن خالص.\"",
+        menu_eyebrow: "مشروبات مميزة وحلويات حرفية",
+        menu_title: "قائمة الطعام",
+        menu_pill_drinks: "المشروبات",
+        menu_pill_desserts: "الحلويات",
+        events_eyebrow: "زورونا",
+        events_title: "عروض الجاز",
+        upcoming_jazz: "أمسيات الجاز القادمة",
+        this_week_stage: "على المسرح هذا الأسبوع",
+        res_eyebrow: "احجز مكانك",
+        res_title: "حجز طاولة",
+        res_subtitle: "يتم الاحتفاظ بالحجز لمدة ١٥ دقيقة بعد الموعد. للمجموعات الكبيرة (٦+)، يرجى الاتصال بنا مباشرة.",
+        form_name: "الاسم الكامل",
+        form_phone: "رقم الواتساب",
+        form_phone_hint: "ابدأ بـ 09 بدون ما تكتب +963 — رح نأكد حجزك عبر واتساب.",
+        form_guests: "عدد الضيوف",
+        form_date: "التاريخ",
+        form_time: "الوقت",
+        form_notes: "طلبات خاصة / ملاحظات",
+        form_submit: "إرسال طلب الحجز",
+        res_success: "تم إرسال الطلب! سنؤكد معك عبر واتساب فور مراجعته.",
+        btn_confirm_whatsapp: "تأكيد عبر واتساب",
+        connect_eyebrow: "ابقوا على تواصل",
+        connect_title: "تابعونا وزورونا",
+        connect_desc: "تابعوا برنامج الجاز الليلي على صفحاتنا، أو احصلوا على الاتجاهات مباشرة إلى الشعلان.",
+        social_facebook: "فيسبوك",
+        social_instagram: "إنستغرام",
+        social_maps: "افتح في خرائط جوجل",
+        contact_phone_label: "اتصل بنا",
+        contact_email_label: "راسلنا",
+        contact_social_hint_fb: "qahwemazbota@",
+        contact_social_hint_ig: "qahwemazbota@",
+        loc_eyebrow: "موقعنا",
+        loc_title: "الشعلان، دمشق",
+        loc_desc: "يقع في دمشق, الشعلان, شارع دار السلام خلف مبنى المجلس النيابي .",
+        hours_title: "ساعات العمل",
+        hours_mon_wed: "الإثنين – الأربعاء:",
+        hours_thu_sun: "الخميس – الأحد:",
+        admin_eyebrow: "لوحة التحكم",
+        admin_title: "إدارة المقهى",
+        admin_gate_eyebrow: "دخول مصرح به",
+        admin_gate_title: "بوابة الموظفين",
+        admin_gate_desc: "أدخل كلمة المرور لفتح جدول الفعاليات، سجل الحجوزات، وتعديل القائمة.",
+        admin_login_btn: "فتح لوحة التحكم",
+        admin_error: "كلمة المرور غير صحيحة.",
+        admin_session_active: "جلسة نشطة",
+        admin_welcome: "أهلاً بك، المدير",
+        admin_logout: "تسجيل الخروج",
+        adm_tab_events: "إدارة حفلات الجاز",
+        adm_tab_res: "إدارة الحجوزات",
+        adm_tab_menu: "إدارة قائمة الطعام",
+        adm_add_event: "إضافة حفل جاز جديد",
+        adm_event_title: "اسم الفرقة / العرض",
+        adm_event_date: "التاريخ",
+        adm_event_time: "الوقت",
+        adm_event_desc: "الوصف",
+        adm_event_image: "صورة الفعالية (اختياري)",
+        adm_event_image_hint_add: "تظهر على بطاقة الفعالية العامة.",
+        adm_event_image_hint_edit: "اتركها فارغة للاحتفاظ بالصورة الحالية.",
+        adm_btn_add_event: "نشر الفعالية",
+        modal_edit_event_title: "تعديل حفل الجاز",
+        btn_save_event: "حفظ الفعالية",
+        tbl_title: "العنوان",
+        tbl_date: "التاريخ",
+        tbl_time: "الوقت",
+        tbl_image: "الصورة",
+        tbl_actions: "الإجراء",
+        tbl_guest: "الضيف",
+        tbl_phone: "واتساب",
+        tbl_date_time: "التاريخ والوقت",
+        tbl_guests_count: "عدد الأفراد",
+        tbl_notes: "ملاحظات",
+        tbl_status: "الحالة",
+        wa_log_heading: "💬 سجل إشعارات واتساب",
+        wa_empty: "لم يتم إرسال أي إشعارات واتساب في هذه الجلسة بعد.",
+        past_requests_heading: "سجل الطلبات السابقة",
+        adm_add_menu: "إضافة صنف جديد للقائمة",
+        adm_item_name: "اسم الصنف",
+        adm_item_price: "السعر ($)",
+        adm_item_group: "المجموعة",
+        adm_item_cat: "الفئة الفرعية",
+        adm_item_ing: "المكونات (مفصولة بفواصل)",
+        adm_btn_add_menu: "إضافة للقائمة العامة",
+        tbl_item: "اسم الصنف",
+        tbl_group: "المجموعة",
+        tbl_cat: "الفئة",
+        tbl_price: "السعر",
+        modal_edit_price_title: "تعديل سعر الصنف",
+        btn_cancel: "إلغاء",
+        btn_save: "حفظ السعر",
+        footer_copy: "© ٢٠٢٦ قهوة مزبوطة ·الشعلان، دمشق · قهوة، حلويات وجاز حي كل ليلة"
+      }
+    };
+
+    function switchTab(tabId) {
+      const targetTab = document.getElementById('tab-' + tabId);
+      const currentTab = document.querySelector('.tab-content.active');
+      if (!targetTab || targetTab === currentTab) return;
+
+      document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+      const targetNav = document.querySelector(`.nav-link[data-tab="${tabId}"]`);
+      if (targetNav) targetNav.classList.add('active');
+      document.getElementById('navLinks').classList.remove('mobile-open');
+
+      const activateTarget = () => {
+        document.querySelectorAll('.tab-content').forEach(el => {
+          el.classList.remove('active', 'tab-leaving');
+        });
+        targetTab.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        observeReveal(targetTab);
+      };
+
+      if (currentTab) {
+        currentTab.classList.remove('active');
+        currentTab.classList.add('tab-leaving');
+        setTimeout(activateTarget, 170);
+      } else {
+        activateTarget();
+      }
+    }
+
+    document.getElementById('hamburgerBtn').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('mobile-open');
+    });
+
+    // Give the navbar a bit of life once the page scrolls
+    const navbarEl = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+      if (navbarEl) navbarEl.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      localStorage.setItem('qm_lang', currentLang);
+      applyLanguage();
+      const btn = document.getElementById('langToggleBtn');
+      if (btn) {
+        btn.classList.remove('spin-once');
+        void btn.offsetWidth; // restart animation
+        btn.classList.add('spin-once');
+      }
+    }
+
+    function applyLanguage() {
+      const htmlEl = document.documentElement;
+      htmlEl.setAttribute('lang', currentLang);
+      htmlEl.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+
+      document.getElementById('langText').textContent = currentLang === 'en' ? 'AR' : 'EN';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[currentLang] && translations[currentLang][key]) {
+          el.textContent = translations[currentLang][key];
+        }
+      });
+
+      renderMenu();
+      renderPublicEvents();
+      if (isAdminLoggedIn) {
+        renderAdminEvents();
+        renderAdminReservations();
+        renderAdminMenuTable();
+      }
+    }
+
+    // ==== Social / Maps links (kept in sync with the constants above) ====
+    function applyConnectLinks() {
+      const fb = document.getElementById('facebookLink');
+      const ig = document.getElementById('instagramLink');
+      const gm = document.getElementById('mapsLink');
+      if (fb) fb.href = SOCIAL_FACEBOOK_URL;
+      if (ig) ig.href = SOCIAL_INSTAGRAM_URL;
+      if (gm) gm.href = GOOGLE_MAPS_URL;
+    }
+
+    let activeMenuGroup = 'Drinks';
+
+    function filterMenu(group) {
+      activeMenuGroup = group;
+      document.getElementById('pill-drinks').classList.toggle('active', group === 'Drinks');
+      document.getElementById('pill-desserts').classList.toggle('active', group === 'Desserts');
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const container = document.getElementById('menuContainer');
+      container.innerHTML = '';
+
+      const items = menuItems.filter(item => item.group === activeMenuGroup);
+      
+      const categories = [...new Set(items.map(item => currentLang === 'ar' ? (item.category_ar || item.category) : item.category))];
+
+      categories.forEach(category => {
+        const catTitle = document.createElement('h3');
+        catTitle.className = 'menu-category-title';
+        catTitle.textContent = category;
+        container.appendChild(catTitle);
+
+        const grid = document.createElement('div');
+        grid.className = 'menu-grid';
+
+        items.filter(item => (currentLang === 'ar' ? (item.category_ar || item.category) : item.category) === category).forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'menu-card reveal-on-scroll';
+          card.style.transitionDelay = `${(grid.children.length % 6) * 0.05}s`;
+          card.onclick = () => card.classList.toggle('open');
+
+          const name = currentLang === 'ar' ? (item.name_ar || item.name) : item.name;
+          const ingredientsList = currentLang === 'ar' ? (item.ingredients_ar || item.ingredients) : item.ingredients;
+
+          card.innerHTML = `
+            <div class="menu-card-header">
+              <span class="menu-card-title">${name}</span>
+              <span class="menu-card-price">$${item.price.toFixed(2)}</span>
+            </div>
+            <div class="menu-ingredients">
+              <div class="menu-ingredients-inner">
+                <div class="menu-ingredients-inner-content">
+                  <strong>${currentLang === 'ar' ? 'المكونات:' : 'Ingredients:'}</strong> 
+                  ${Array.isArray(ingredientsList) ? ingredientsList.join(', ') : ingredientsList}
+                </div>
+              </div>
+            </div>
+          `;
+
+          grid.appendChild(card);
+        });
+
+        container.appendChild(grid);
+      });
+
+      observeReveal(container);
+    }
+
+    function renderPublicEvents() {
+      const container = document.getElementById('publicEventsList');
+      container.innerHTML = '';
+
+      events.forEach((evt, idx) => {
+        const card = document.createElement('div');
+        card.className = 'event-card reveal-on-scroll';
+        card.style.transitionDelay = `${(idx % 6) * 0.06}s`;
+
+        const title = currentLang === 'ar' ? (evt.title_ar || evt.title) : evt.title;
+        const date = currentLang === 'ar' ? (evt.date_ar || evt.date) : evt.date;
+        const time = currentLang === 'ar' ? (evt.time_ar || evt.time) : evt.time;
+        const desc = currentLang === 'ar' ? (evt.description_ar || evt.description) : evt.description;
+        const imageHtml = evt.image
+          ? `<img src="${evt.image}" class="event-card-image" alt="${title}">`
+          : `<div class="event-image-placeholder">🎷</div>`;
+
+        card.innerHTML = `
+          ${imageHtml}
+          <div class="event-date-badge">${date} · ${time}</div>
+          <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--color-parchment);">${title}</h3>
+          <p style="color: var(--color-parchment-dim); font-size: 0.9rem; flex: 1;">${desc}</p>
+        `;
+        container.appendChild(card);
+      });
+
+      observeReveal(container);
+    }
+
+    function handleReservationSubmit(e) {
+      e.preventDefault();
+      const newRes = {
+        id: Date.now(),
+        name: document.getElementById('resName').value,
+        phone: document.getElementById('resPhone').value,
+        guests: document.getElementById('resGuests').value,
+        date: document.getElementById('resDate').value,
+        time: document.getElementById('resTime').value,
+        notes: document.getElementById('resNotes').value || 'None',
+        status: 'pending'
+      };
+
+      reservations.push(newRes);
+      saveData();
+
+      document.getElementById('reservationForm').reset();
+
+      const msg = document.getElementById('resSuccessMsg');
+      msg.style.display = 'block';
+      setTimeout(() => { msg.style.display = 'none'; }, 8000);
+
+      // Build a click-to-chat WhatsApp link pre-filled with the booking details
+      const waMessage = `Hello Qahwe Mazbota! I'd like to confirm a reservation:\nName: ${newRes.name}\nGuests: ${newRes.guests}\nDate: ${newRes.date}\nTime: ${newRes.time}\nNotes: ${newRes.notes}`;
+      const waLink = buildWhatsappLink(RESTAURANT_WHATSAPP_NUMBER, waMessage);
+      const waBox = document.getElementById('resWhatsappBox');
+      const waAnchor = document.getElementById('resWhatsappLink');
+      waAnchor.href = waLink;
+      waBox.style.display = 'block';
+      setTimeout(() => { waBox.style.display = 'none'; }, 12000);
+
+      if (isAdminLoggedIn) renderAdminReservations();
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const pass = document.getElementById('adminPassword').value;
+      if (pass === '098299') {
+        isAdminLoggedIn = true;
+        document.getElementById('adminLoginPanel').style.display = 'none';
+        document.getElementById('adminDashboard').style.display = 'block';
+        document.getElementById('adminAuthError').style.display = 'none';
+        
+        renderAdminEvents();
+        renderAdminReservations();
+        renderAdminMenuTable();
+      } else {
+        document.getElementById('adminAuthError').style.display = 'block';
+      }
+    }
+
+    function handleAdminLogout() {
+      isAdminLoggedIn = false;
+      document.getElementById('adminDashboard').style.display = 'none';
+      document.getElementById('adminLoginPanel').style.display = 'block';
+      document.getElementById('adminPassword').value = '';
+    }
+
+    function switchAdminTab(subTab) {
+      document.querySelectorAll('[id^="admSubTab-"]').forEach(el => el.style.display = 'none');
+      document.querySelectorAll('.admin-tab-btn').forEach(el => el.classList.remove('active'));
+
+      document.getElementById('admSubTab-' + subTab).style.display = 'block';
+      document.getElementById('admTabBtn-' + subTab).classList.add('active');
+    }
+
+    function renderAdminEvents() {
+      const tbody = document.getElementById('admEventsTableBody');
+      tbody.innerHTML = '';
+
+      events.forEach(evt => {
+        const tr = document.createElement('tr');
+        const title = currentLang === 'ar' ? (evt.title_ar || evt.title) : evt.title;
+        const date = currentLang === 'ar' ? (evt.date_ar || evt.date) : evt.date;
+        const time = currentLang === 'ar' ? (evt.time_ar || evt.time) : evt.time;
+        const imageCell = evt.image ? `<img src="${evt.image}" class="admin-thumb" alt="">` : '—';
+
+        tr.innerHTML = `
+          <td><strong>${title}</strong></td>
+          <td>${date}</td>
+          <td>${time}</td>
+          <td>${imageCell}</td>
+          <td>
+            <button class="btn btn-outline btn-sm" onclick="openEditEventModal(${evt.id})">
+              ${currentLang === 'ar' ? 'تعديل' : 'Edit'}
+            </button>
+            <button class="btn btn-burgundy btn-sm" onclick="deleteEvent(${evt.id})">
+              ${currentLang === 'ar' ? 'حذف' : 'Delete'}
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function handleAddEvent(e) {
+      e.preventDefault();
+      const titleVal = document.getElementById('eventTitleInput').value;
+      const dateVal = document.getElementById('eventDateInput').value;
+      const timeVal = document.getElementById('eventTimeInput').value;
+      const descVal = document.getElementById('eventDescInput').value;
+      const imageFile = document.getElementById('eventImageInput').files[0];
+
+      let imageData = null;
+      if (imageFile) {
+        imageData = await readFileAsDataURL(imageFile);
+      }
+
+      const newEvt = {
+        id: Date.now(),
+        title: titleVal,
+        title_ar: titleVal,
+        date: dateVal,
+        date_ar: dateVal,
+        time: timeVal,
+        time_ar: timeVal,
+        description: descVal,
+        description_ar: descVal,
+        image: imageData
+      };
+
+      events.push(newEvt);
+      saveData();
+      renderAdminEvents();
+      renderPublicEvents();
+
+      e.target.reset();
+    }
+
+    function deleteEvent(id) {
+      events = events.filter(e => e.id !== id);
+      saveData();
+      renderAdminEvents();
+      renderPublicEvents();
+    }
+
+    function openEditEventModal(id) {
+      editingEventId = id;
+      const evt = events.find(e => e.id === id);
+      if (evt) {
+        document.getElementById('eeTitleInput').value = evt.title;
+        document.getElementById('eeDateInput').value = evt.date;
+        document.getElementById('eeTimeInput').value = evt.time;
+        document.getElementById('eeDescInput').value = evt.description;
+        document.getElementById('eeImageInput').value = '';
+        document.getElementById('editEventModal').classList.add('active');
+      }
+    }
+
+    function closeEditEventModal() {
+      document.getElementById('editEventModal').classList.remove('active');
+      editingEventId = null;
+    }
+
+    async function saveEditedEvent() {
+      if (editingEventId === null) return;
+      const evt = events.find(e => e.id === editingEventId);
+      if (!evt) return;
+
+      const titleVal = document.getElementById('eeTitleInput').value;
+      const dateVal = document.getElementById('eeDateInput').value;
+      const timeVal = document.getElementById('eeTimeInput').value;
+      const descVal = document.getElementById('eeDescInput').value;
+      const imageFile = document.getElementById('eeImageInput').files[0];
+
+      evt.title = titleVal;
+      evt.title_ar = titleVal;
+      evt.date = dateVal;
+      evt.date_ar = dateVal;
+      evt.time = timeVal;
+      evt.time_ar = timeVal;
+      evt.description = descVal;
+      evt.description_ar = descVal;
+
+      if (imageFile) {
+        evt.image = await readFileAsDataURL(imageFile);
+      }
+
+      saveData();
+      renderAdminEvents();
+      renderPublicEvents();
+      closeEditEventModal();
+    }
+
+    function renderAdminReservations() {
+      const pendingTbody = document.getElementById('admPendingResTableBody');
+      const pastTbody = document.getElementById('admPastResTableBody');
+      pendingTbody.innerHTML = '';
+      pastTbody.innerHTML = '';
+
+      const pending = reservations.filter(r => r.status === 'pending');
+      const past = reservations.filter(r => r.status !== 'pending');
+
+      pending.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${r.name}</strong></td>
+          <td class="mono-font">${r.phone}</td>
+          <td>${r.date} @ ${r.time}</td>
+          <td>${r.guests}</td>
+          <td>${r.notes}</td>
+          <td>
+            <button class="btn btn-verdigris btn-sm" onclick="updateReservationStatus(${r.id}, 'accepted')">
+              ${currentLang === 'ar' ? 'قبول' : 'Accept'}
+            </button>
+            <button class="btn btn-burgundy btn-sm" onclick="updateReservationStatus(${r.id}, 'rejected')">
+              ${currentLang === 'ar' ? 'رفض' : 'Reject'}
+            </button>
+          </td>
+        `;
+        pendingTbody.appendChild(tr);
+      });
+
+      past.forEach(r => {
+        const tr = document.createElement('tr');
+        const badgeClass = r.status === 'accepted' ? 'badge-verdigris' : 'badge-burgundy';
+        const statusText = currentLang === 'ar' ? (r.status === 'accepted' ? 'مقبول' : 'مرفوض') : r.status.toUpperCase();
+
+        tr.innerHTML = `
+          <td><strong>${r.name}</strong></td>
+          <td>${r.date} @ ${r.time}</td>
+          <td><span class="badge ${badgeClass}">${statusText}</span></td>
+        `;
+        pastTbody.appendChild(tr);
+      });
+
+      renderWhatsappLogs();
+    }
+
+    function updateReservationStatus(id, newStatus) {
+      const res = reservations.find(r => r.id === id);
+      if (res) {
+        res.status = newStatus;
+
+        // Build a click-to-chat WhatsApp link to notify the guest
+        const digits = normalizeSyrianPhone(res.phone);
+        const statusMsg = newStatus === 'accepted'
+          ? `Hello ${res.name}, your table request for ${res.date} @ ${res.time} at Qahwe Mazbota has been CONFIRMED. See you soon!`
+          : `Hello ${res.name}, unfortunately we couldn't accommodate your request for ${res.date} @ ${res.time} at Qahwe Mazbota. We're sorry for the inconvenience.`;
+        const waLink = buildWhatsappLink(digits, statusMsg);
+
+        const timeStamp = new Date().toLocaleTimeString();
+        const actionLabel = newStatus === 'accepted'
+          ? (currentLang === 'ar' ? 'فتح محادثة التأكيد' : 'Open confirmation chat')
+          : (currentLang === 'ar' ? 'فتح محادثة الرفض' : 'Open rejection chat');
+        const logEntry = `[${timeStamp}] WhatsApp → ${res.phone}: <a href="${waLink}" target="_blank" rel="noopener" class="wa-log-link">${actionLabel}</a>`;
+        whatsappLogs.unshift(logEntry);
+
+        saveData();
+        renderAdminReservations();
+
+        window.open(waLink, '_blank');
+      }
+    }
+
+    function renderWhatsappLogs() {
+      const box = document.getElementById('smsLogBox');
+      if (whatsappLogs.length === 0) {
+        box.innerHTML = `<div style="opacity:0.5;">${currentLang === 'ar' ? 'لم يتم إرسال أي إشعارات واتساب في هذه الجلسة بعد.' : 'No WhatsApp notifications sent in this session yet.'}</div>`;
+        return;
+      }
+      box.innerHTML = whatsappLogs.map(log => `<div class="sms-log-item">${log}</div>`).join('');
+    }
+
+    function renderAdminMenuTable() {
+      const tbody = document.getElementById('admMenuTableBody');
+      tbody.innerHTML = '';
+
+      menuItems.forEach(item => {
+        const tr = document.createElement('tr');
+        const name = currentLang === 'ar' ? (item.name_ar || item.name) : item.name;
+        const category = currentLang === 'ar' ? (item.category_ar || item.category) : item.category;
+
+        tr.innerHTML = `
+          <td><strong>${name}</strong></td>
+          <td>${item.group}</td>
+          <td>${category}</td>
+          <td class="mono-font">$${item.price.toFixed(2)}</td>
+          <td>
+            <button class="btn btn-outline btn-sm" onclick="openEditPriceModal(${item.id})">
+              ${currentLang === 'ar' ? 'تعديل السعر' : 'Edit Price'}
+            </button>
+            <button class="btn btn-burgundy btn-sm" onclick="deleteMenuItem(${item.id})">
+              ${currentLang === 'ar' ? 'حذف' : 'Delete'}
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // ==== Menu item admin actions (write to Firebase via saveData, syncs to every device) ====
+    function handleAddMenuItem(e) {
+      e.preventDefault();
+      const nameVal = document.getElementById('menuNameInput').value;
+      const catVal = document.getElementById('menuCatInput').value;
+      const ingVal = document.getElementById('menuIngInput').value.split(',').map(s => s.trim());
+
+      const newItem = {
+        id: Date.now(),
+        name: nameVal,
+        name_ar: nameVal,
+        price: parseFloat(document.getElementById('menuPriceInput').value),
+        group: document.getElementById('menuGroupInput').value,
+        category: catVal,
+        category_ar: catVal,
+        ingredients: ingVal,
+        ingredients_ar: ingVal
+      };
+
+      menuItems.push(newItem);
+      saveData();
+      e.target.reset();
+    }
+
+    function deleteMenuItem(id) {
+      menuItems = menuItems.filter(item => item.id !== id);
+      saveData();
+    }
+
+    function openEditPriceModal(id) {
+      editingMenuItemId = id;
+      const item = menuItems.find(i => i.id === id);
+      if (item) {
+        document.getElementById('editPriceItemName').textContent = currentLang === 'ar' ? (item.name_ar || item.name) : item.name;
+        document.getElementById('editPriceValue').value = item.price;
+        document.getElementById('editPriceModal').classList.add('active');
+      }
+    }
+
+    function closeEditPriceModal() {
+      document.getElementById('editPriceModal').classList.remove('active');
+      editingMenuItemId = null;
+    }
+
+    function saveEditedPrice() {
+      if (editingMenuItemId !== null) {
+        const newPrice = parseFloat(document.getElementById('editPriceValue').value);
+        if (!isNaN(newPrice) && newPrice >= 0) {
+          const item = menuItems.find(i => i.id === editingMenuItemId);
+          if (item) {
+            item.price = newPrice;
+            saveData();
+            closeEditPriceModal();
+          }
+        }
+      }
+    }
+
+    // ==== Boot the app ====
+    window.addEventListener('DOMContentLoaded', () => {
+      applyLanguage();
+      applyConnectLinks();
+      observeReveal(document);
+      listenToFirebaseMenu();
+    });
+  </script>
+</body>
+</html>
